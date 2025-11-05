@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>FlyView</title>
+  <style>
+    html {
+  scroll-behavior: smooth;
+}
+
+.brand-bar .logo {
+  height: 32px;       /* taille du logo */
+  width: auto;
+  display: block;
+}
+
+/* Amélioration du design de la modale */
+.modal-content {
+  background: linear-gradient(135deg, #ffffff, #f0f4ff);
+  color: #000;
+  padding: 25px;
+  border-radius: 14px;
+  max-width: 550px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  animation: zoomIn 0.4s ease;
+}
+
+#modal-body h2 {
+  font-size: 24px;
+  color: #0b5bd3;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#modal-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+#modal-body li {
+  background: #fff;
+  border-left: 6px solid #0b5bd3;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  transform: translateY(10px);
+  opacity: 0;
+  animation: fadeUp 0.5s forwards;
+}
+
+#modal-body li:nth-child(1) { animation-delay: 0.1s; }
+#modal-body li:nth-child(2) { animation-delay: 0.2s; }
+#modal-body li:nth-child(3) { animation-delay: 0.3s; }
+#modal-body li:nth-child(4) { animation-delay: 0.4s; }
+#modal-body li:nth-child(5) { animation-delay: 0.5s; }
+
+#modal-body li strong {
+  color: #0b5bd3;
+  min-width: 160px;
+  display: inline-block;
+}
+
+@keyframes fadeUp {
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+    body { margin:0; font-family:Arial, sans-serif; background:#f4f6fb; }
+    .brand-bar { background:#0b5bd3; color:#fff; padding:12px 20px; display:flex; align-items:center; gap:10px; }
+    .brand-bar .wordmark { font-weight:700; font-size:18px; }
+    header.hero { background:url('images/Background.png') no-repeat center/cover; min-height:70vh; display:grid; place-items:center; color:#fff; text-align:center; position:relative; }
+    header.hero::after { content:""; position:absolute; inset:0; background:rgba(0,0,0,0.4); }
+    .hero-inner { position:relative; z-index:1; }
+    nav.site-nav { background:#fff; border-bottom:1px solid #ddd; position:sticky; top:0; }
+    .nav-inner { display:flex; justify-content:center; gap:20px; padding:12px; }
+    .nav-inner a { text-decoration:none; color:#000; font-weight:600; }
+    section { max-width:1100px; margin:0 auto; padding:40px 20px; }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1); cursor:pointer; transition:.2s; }
+    .card:hover { transform:translateY(-3px); }
+    .card img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+    .card .meta { padding:10px; font-size:14px; }
+    footer { background:#fff; border-top:1px solid #ddd; text-align:center; padding:15px; font-size:14px; }
+    /* Modale */
+    .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000; }
+    .modal-content { background:#fff; color:#000; padding:20px; border-radius:10px; max-width:500px; width:90%; }
+    .close { float:right; font-size:22px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <img src="images/logo.png" alt="FlyView Logo" class="logo">
+  <span class="wordmark">FlyView</span>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>FlyView</h1>
+    <p>La passion de l’aviation</p>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#airbus">Airbus</a>
+    <a href="#boeing">Boeing</a>
+    <a href="#atr">ATR</a>
+    <a href="#aerodrome">Aéronefs d’aérodrome</a>
+  </div>
+</nav>
+
+<section id="airbus">
+  <h2>Famille Airbus</h2>
+  <div class="gallery">
+    <div class="card"><img src="images/A320.jpg" alt="Airbus A320"><div class="meta">A320</div></div>
+    <div class="card"><img src="images/A350.png" alt="Airbus A350"><div class="meta">A350</div></div>
+    <div class="card"><img src="images/A321.jpg" alt="Airbus A321"><div class="meta">A321</div></div>
+    <div class="card"><img src="images/A330.jpg" alt="Airbus A330"><div class="meta">A330</div></div>
+  </div>
+</section>
+
+<section id="boeing">
+  <h2>Famille Boeing</h2>
+  <div class="gallery">
+    <div class="card"><img src="images/B737.jpg" alt="Boeing 737"><div class="meta">737</div></div>
+    <div class="card"><img src="images/B787.jpg" alt="Boeing 787"><div class="meta">787</div></div>
+    <div class="card"><img src="images/B757.png" alt="Boeing 757"><div class="meta">757</div></div>
+    <div class="card"><img src="images/B727.png" alt="Boeing 727"><div class="meta">727</div></div>
+  </div>
+</section>
+
+<section id="atr">
+  <h2>Famille ATR</h2>
+  <div class="gallery">
+    <div class="card"><img src="images/ATR42.png" alt="ATR 42"><div class="meta">ATR 42</div></div>
+    <div class="card"><img src="images/ATR72.jpg" alt="ATR 72"><div class="meta">ATR 72</div></div>
+  </div>
+</section>
+
+<section id="aerodrome">
+  <h2>Aéronefs d’aérodrome</h2>
+  <div class="gallery">
+    <div class="card"><img src="images/DR400.jpg" alt="DR400"><div class="meta">DR400</div></div>
+    <div class="card"><img src="images/Cessna 172.jpg" alt="Cessna 172"><div class="meta">Cessna 172</div></div>
+  </div>
+</section>
+
+<footer>© FlyView — Tous droits réservés</footer>
+
+<!-- Modale -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Modale -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+  // Caractéristiques des avions
+  const specs = {
+    "Airbus A320": { croisière:"454 kt", décollage:"135–150 kt", atterrissage:"125–140 kt", passagers:"150–180", autonomie:"3 300 NM" },
+    "Airbus A350": { croisière:"488 kt", décollage:"150–160 kt", atterrissage:"135–145 kt", passagers:"300–350", autonomie:"8 100 NM" },
+    "Airbus A321": { croisière:"455 kt", décollage:"135–150 kt", atterrissage:"125–140 kt", passagers:"185–220", autonomie:"3 200 NM" },
+    "Airbus A330": { croisière:"470 kt", décollage:"150–160 kt", atterrissage:"135–145 kt", passagers:"250–300", autonomie:"6 350 NM" },
+    "Boeing 737": { croisière:"460 kt", décollage:"140–150 kt", atterrissage:"130–140 kt", passagers:"160–189", autonomie:"3 100 NM" },
+    "Boeing 787": { croisière:"488 kt", décollage:"150–160 kt", atterrissage:"135–145 kt", passagers:"242–296", autonomie:"7 530 NM" },
+    "Boeing 757": { croisière:"455 kt", décollage:"150–160 kt", atterrissage:"135–145 kt", passagers:"200–239", autonomie:"3 900 NM" },
+    "Boeing 727": { croisière:"520 kt", décollage:"145–155 kt", atterrissage:"135–145 kt", passagers:"149–189", autonomie:"2 700 NM" },
+    "ATR 42": { croisière:"275 kt", décollage:"110–120 kt", atterrissage:"100–110 kt", passagers:"40–50", autonomie:"800 NM" },
+    "ATR 72": { croisière:"275 kt", décollage:"115–125 kt", atterrissage:"105–115 kt", passagers:"68–78", autonomie:"825 NM" },
+    "DR400": { croisière:"110 kt", décollage:"55–65 kt", atterrissage:"55–60 kt", passagers:"3–4", autonomie:"700 NM" },
+    "Cessna 172": { croisière:"122 kt", décollage:"55–65 kt", atterrissage:"55–60 kt", passagers:"3–4", autonomie:"640 NM" }
+  };
+
+  const modal = document.getElementById("modal");
+  const modalBody = document.getElementById("modal-body");
+
+  // Ouvrir la modale quand on clique sur une image
+  document.querySelectorAll(".card img").forEach(img => {
+    img.addEventListener("click", () => {
+      const name = img.alt;
+      if (specs[name]) {
+        const s = specs[name];
+        modalBody.innerHTML = `
+          <h2>${name}</h2>
+          <ul>
+            <li><strong>Vitesse de croisière :</strong> ${s.croisière}</li>
+            <li><strong>Décollage :</strong> ${s.décollage}</li>
+            <li><strong>Atterrissage :</strong> ${s.atterrissage}</li>
+            <li><strong>Passagers :</strong> ${s.passagers}</li>
+            <li><strong>Autonomie :</strong> ${s.autonomie}</li>
+          </ul>
+        `;
+        modal.style.display = "flex";
+      }
+    });
+  });
+
+  // Fermer la modale
+  function closeModal() {
+    modal.style.display = "none";
+  }
+  window.onclick = function(event) {
+    if (event.target == modal) {
+      closeModal();
+    }
+  }
+</script>
